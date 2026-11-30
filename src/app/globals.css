@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Custom Properties */
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --eng-bg: #0a0f1a;
+  --photo-bg: #1a0f23;
+}
+
+/* Dark mode defaults */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+  }
+}
+
+/* Base styles */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar but allow scrolling */
+::-webkit-scrollbar {
+  display: none;
+}
+html {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #00f3ff;
+  outline-offset: 2px;
+}
+
+/* Selection styles */
+::selection {
+  background: rgba(0, 243, 255, 0.3);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Canvas styles */
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Glass morphism utilities */
+.glass-engineering {
+  background: rgba(0, 243, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 243, 255, 0.15);
+}
+
+.glass-photography {
+  background: rgba(255, 158, 0, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 158, 0, 0.15);
+}
+
+/* Text gradient utilities */
+.text-gradient-engineering {
+  background: linear-gradient(135deg, #00f3ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-photography {
+  background: linear-gradient(135deg, #ff9e00, #ff2a6d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Utility classes */
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom cursor states */
+.cursor-engineering {
+  cursor: crosshair;
+}
+
+.cursor-photography {
+  cursor: grab;
+}
+
+/* Three-column responsive layout */
+@media (min-width: 1024px) {
+  .three-column-grid {
+    grid-template-columns: 1fr 380px 1fr;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .three-column-grid {
+    grid-template-columns: 1fr 320px 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .three-column-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* On mobile: stack vertically - Engineering top, Avatar center, Photography bottom */
+  .three-column-grid > *:nth-child(1) {
+    order: 1;
+    min-height: 40vh;
+  }
+
+  .three-column-grid > *:nth-child(2) {
+    order: 2;
+    min-height: 30vh;
+    max-width: 100% !important;
+  }
+
+  .three-column-grid > *:nth-child(3) {
+    order: 3;
+    min-height: 40vh;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .mobile-hidden {
+    display: none;
+  }
+  .mobile-full {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --eng-primary: #00ffff;
+    --photo-primary: #ffaa00;
+  }
+}
+
+/* Ensure the grid container has proper height */
+.h-full {
+  height: 100%;
+}
